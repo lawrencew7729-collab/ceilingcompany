@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ceiling Solutions Pro</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&amp;family=DM+Sans:wght@400;500&amp;display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { height: 100%; font-family: 'DM Sans', sans-serif; }
+    .font-heading { font-family: 'Outfit', sans-serif; }
+
+    @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+    @keyframes pulse-glow { 0%,100%{opacity:0.4} 50%{opacity:1} }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+    @keyframes fade-up { from { opacity:0; transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+    @keyframes rotate-slow { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+
+    .animate-float { animation: float 4s ease-in-out infinite; }
+    .animate-float-delay { animation: float 4s ease-in-out 1s infinite; }
+    .animate-pulse-glow { animation: pulse-glow 3s ease-in-out infinite; }
+    .animate-draw { stroke-dasharray: 800; stroke-dashoffset: 800; animation: draw 2s ease forwards; }
+    .animate-draw-delay { stroke-dasharray: 600; stroke-dashoffset: 600; animation: draw 2s ease 0.5s forwards; }
+    .animate-fade-up { animation: fade-up 0.8s ease forwards; }
+    .animate-fade-up-2 { animation: fade-up 0.8s ease 0.2s forwards; opacity:0; }
+    .animate-fade-up-3 { animation: fade-up 0.8s ease 0.4s forwards; opacity:0; }
+    .animate-fade-up-4 { animation: fade-up 0.8s ease 0.6s forwards; opacity:0; }
+    .animate-rotate-slow { animation: rotate-slow 20s linear infinite; }
+
+    .product-card { transition: transform 0.4s cubic-bezier(0.25,0.46,0.45,0.94), box-shadow 0.4s ease; }
+    .product-card:hover { transform: translateY(-8px); box-shadow: 0 25px 60px rgba(0,0,0,0.15); }
+
+    .hero-bg { background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%); }
+    .grid-pattern { background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px); background-size: 60px 60px; }
+
+    .stat-card { backdrop-filter: blur(10px); background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full">
+  <div id="app" class="w-full h-full overflow-auto bg-slate-900">
+   <!-- Hero Section -->
+   <section class="hero-bg grid-pattern relative overflow-hidden" style="min-height: 100%;">
+    <!-- Animated SVG Background -->
+    <div class="absolute inset-0 overflow-hidden pointer-events-none">
+     <div class="absolute inset-0 opacity-50" style="background-image: url('https://imgur.com/0mY1pQX.jpg'); background-size: cover; background-position: center; filter: brightness(0.35);"></div>
+     <svg class="absolute top-10 left-10 w-64 h-64 opacity-20 animate-rotate-slow" viewbox="0 0 200 200">
+      <circle cx="100" cy="100" r="80" fill="none" stroke="#60a5fa" stroke-width="0.5" /> <circle cx="100" cy="100" r="60" fill="none" stroke="#60a5fa" stroke-width="0.3" /> <circle cx="100" cy="100" r="40" fill="none" stroke="#60a5fa" stroke-width="0.5" />
+     </svg>
+     <svg class="absolute bottom-20 right-10 w-80 h-80 opacity-10" viewbox="0 0 300 300">
+      <path class="animate-draw" d="M50,150 Q150,50 250,150 Q150,250 50,150" fill="none" stroke="#f59e0b" stroke-width="1" /> <path class="animate-draw-delay" d="M100,150 Q150,100 200,150 Q150,200 100,150" fill="none" stroke="#f59e0b" stroke-width="0.5" />
+     </svg><!-- Floating geometric shapes -->
+     <div class="absolute top-1/4 right-1/4 w-3 h-3 bg-blue-400 rounded-full animate-pulse-glow"></div>
+     <div class="absolute top-1/3 left-1/3 w-2 h-2 bg-amber-400 rounded-full animate-pulse-glow" style="animation-delay:1s"></div>
+     <div class="absolute bottom-1/3 left-1/4 w-2 h-2 bg-emerald-400 rounded-full animate-pulse-glow" style="animation-delay:2s"></div>
+    </div><!-- Navigation -->
+    <nav class="relative z-10 flex items-center justify-between px-6 md:px-12 py-6">
+     <div class="flex items-center gap-2">
+      <svg width="36" height="36" viewbox="0 0 36 36">
+       <rect x="4" y="8" width="28" height="3" rx="1.5" fill="#60a5fa" /> <rect x="8" y="14" width="20" height="2" rx="1" fill="#60a5fa" opacity="0.7" /> <rect x="6" y="19" width="24" height="2" rx="1" fill="#60a5fa" opacity="0.5" /> <rect x="10" y="24" width="16" height="2" rx="1" fill="#60a5fa" opacity="0.3" />
+      </svg><span class="font-heading font-bold text-white text-xl">Ceiling Pakar Malaysia</span>
+     </div>
+     <div class="hidden md:flex items-center gap-8 text-sm text-slate-300">
+      <a href="#products" class="hover:text-white transition">Products</a> <a href="#why" class="hover:text-white transition">Why Us</a> <a href="#contact" class="hover:text-white transition">Contact</a>
+     </div><a href="#contact" class="hidden md:inline-block px-5 py-2.5 bg-blue-500 hover:bg-blue-600 text-white text-sm font-medium rounded-lg transition">Get Quote</a>
+    </nav><!-- Hero Content -->
+    <div class="relative z-10 flex flex-col items-center justify-center text-center px-6 py-20 md:py-32">
+     <div class="animate-fade-up">
+      <span class="inline-block px-4 py-1.5 bg-blue-500/10 border border-blue-500/20 rounded-full text-blue-300 text-xs font-medium mb-6 tracking-wide">PREMIUM CEILING SOLUTIONS</span>
+     </div>
+     <h1 id="hero-title" class="font-heading font-800 text-4xl md:text-6xl lg:text-7xl text-white leading-tight max-w-4xl animate-fade-up-2">Elevate Every Space Above</h1>
+     <p id="hero-subtitle" class="mt-6 text-slate-400 text-lg md:text-xl max-w-2xl animate-fade-up-3">Precision-engineered ceiling systems for commercial and residential projects. Plaster, Aluminum &amp; Acoustic solutions crafted to perfection.</p>
+     <div class="flex flex-col sm:flex-row gap-4 mt-10 animate-fade-up-4">
+      <a href="#products" id="cta-btn" class="px-8 py-4 bg-blue-500 hover:bg-blue-600 text-white font-medium rounded-lg transition shadow-lg shadow-blue-500/25">Explore Products</a> <a href="#contact" class="px-8 py-4 border border-slate-600 hover:border-slate-400 text-slate-300 hover:text-white font-medium rounded-lg transition">Request Consultation</a>
+     </div><!-- Stats -->
+     <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-16 w-full max-w-3xl">
+      <div class="stat-card rounded-xl p-4 text-center">
+       <div class="font-heading font-bold text-2xl text-white">
+        15+
+       </div>
+       <div class="text-slate-400 text-xs mt-1">
+        Years Experience
+       </div>
+      </div>
+      <div class="stat-card rounded-xl p-4 text-center">
+       <div class="font-heading font-bold text-2xl text-white">
+        2,000+
+       </div>
+       <div class="text-slate-400 text-xs mt-1">
+        Projects Done
+       </div>
+      </div>
+      <div class="stat-card rounded-xl p-4 text-center">
+       <div class="font-heading font-bold text-2xl text-white">
+        50+
+       </div>
+       <div class="text-slate-400 text-xs mt-1">
+        Design Options
+       </div>
+      </div>
+      <div class="stat-card rounded-xl p-4 text-center">
+       <div class="font-heading font-bold text-2xl text-white">
+        100%
+       </div>
+       <div class="text-slate-400 text-xs mt-1">
+        Satisfaction
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Products Section -->
+   <section id="products" class="py-20 md:py-28 px-6 md:px-12 bg-slate-50">
+    <div class="max-w-6xl mx-auto">
+     <div class="text-center mb-16">
+      <span class="text-blue-600 text-sm font-medium tracking-wide uppercase">Our Solutions</span>
+      <h2 id="products-heading" class="font-heading font-bold text-3xl md:text-5xl text-slate-900 mt-3">Premium Ceiling Systems</h2>
+      <p class="text-slate-500 mt-4 max-w-xl mx-auto">Each product line engineered for durability, aesthetics, and performance.</p>
+     </div>
+     <div class="grid md:grid-cols-3 gap-8">
+      <!-- Plaster Ceiling -->
+      <div class="product-card bg-white rounded-2xl overflow-hidden shadow-md">
+       <div class="h-56 relative overflow-hidden bg-gradient-to-br from-amber-50 to-orange-50 flex items-center justify-center">
+        <img src="https://imgur.com/IIFiyUP.jpg" alt="Plaster Ceiling" loading="lazy" class="w-full h-full object-cover" onerror="console.error('Image failed to load:', this.src); this.style.background='#fef3c7'; this.alt='Image unavailable';">
+        <div class="absolute top-4 right-4 px-3 py-1 bg-amber-500 text-white text-xs font-medium rounded-full">
+         Popular
+        </div>
+       </div>
+       <div class="p-6">
+        <h3 class="font-heading font-bold text-xl text-slate-900">Plaster Ceiling</h3>
+        <p class="text-slate-500 text-sm mt-2 leading-relaxed">Classic elegance with custom mouldings, cornices, and seamless finishes. Ideal for luxury homes and heritage-style interiors.</p>
+        <ul class="mt-4 space-y-2">
+         <li class="flex items-center gap-2 text-sm text-slate-600"><i data-lucide="check-circle" class="w-4 h-4 text-amber-500"></i>Custom ornamental designs</li>
+         <li class="flex items-center gap-2 text-sm text-slate-600"><i data-lucide="check-circle" class="w-4 h-4 text-amber-500"></i>Smooth or textured finish</li>
+         <li class="flex items-center gap-2 text-sm text-slate-600"><i data-lucide="check-circle" class="w-4 h-4 text-amber-500"></i>Fire-resistant options</li>
+        </ul><a href="#contact" class="mt-6 inline-flex items-center gap-2 text-amber-600 font-medium text-sm hover:text-amber-700 transition">Learn More <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+       </div>
+      </div><!-- Aluminum Ceiling -->
+      <div class="product-card bg-white rounded-2xl overflow-hidden shadow-md">
+       <div class="h-56 relative overflow-hidden bg-gradient-to-br from-slate-100 to-blue-50 flex items-center justify-center">
+        <img src="https://imgur.com/2DziHpY.jpg" alt="Aluminum Ceiling" loading="lazy" class="w-full h-full object-cover" onerror="console.error('Image failed to load:', this.src); this.style.background='#f1f5f9'; this.alt='Image unavailable';">
+       </div>
+       <div class="p-6">
+        <h3 class="font-heading font-bold text-xl text-slate-900">Aluminum Ceiling</h3>
+        <p class="text-slate-500 text-sm mt-2 leading-relaxed">Modern, sleek, and incredibly durable. Perfect for commercial spaces, offices, and contemporary architecture.</p>
+        <ul class="mt-4 space-y-2">
+         <li class="flex items-center gap-2 text-sm text-slate-600"><i data-lucide="check-circle" class="w-4 h-4 text-blue-500"></i>Corrosion-resistant</li>
+         <li class="flex items-center gap-2 text-sm text-slate-600"><i data-lucide="check-circle" class="w-4 h-4 text-blue-500"></i>Easy maintenance</li>
+         <li class="flex items-center gap-2 text-sm text-slate-600"><i data-lucide="check-circle" class="w-4 h-4 text-blue-500"></i>Multiple finishes available</li>
+        </ul><a href="#contact" class="mt-6 inline-flex items-center gap-2 text-blue-600 font-medium text-sm hover:text-blue-700 transition">Learn More <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+       </div>
+      </div><!-- Acoustic Ceiling -->
+      <div class="product-card bg-white rounded-2xl overflow-hidden shadow-md">
+       <div class="h-56 relative overflow-hidden bg-gradient-to-br from-emerald-50 to-teal-50 flex items-center justify-center">
+        <img src="https://imgur.com/B6HRozZ.jpg" alt="Acoustic Ceiling" loading="lazy" class="w-full h-full object-cover" onerror="console.error('Image failed to load:', this.src); this.style.background='#d1fae5'; this.alt='Image unavailable';">
+       </div>
+       <div class="p-6">
+        <h3 class="font-heading font-bold text-xl text-slate-900">Acoustic Ceiling</h3>
+        <p class="text-slate-500 text-sm mt-2 leading-relaxed">Superior sound absorption for studios, auditoriums, offices, and healthcare facilities. Science meets design.</p>
+        <ul class="mt-4 space-y-2">
+         <li class="flex items-center gap-2 text-sm text-slate-600"><i data-lucide="check-circle" class="w-4 h-4 text-emerald-500"></i>NRC rating up to 0.95</li>
+         <li class="flex items-center gap-2 text-sm text-slate-600"><i data-lucide="check-circle" class="w-4 h-4 text-emerald-500"></i>Eco-friendly materials</li>
+         <li class="flex items-center gap-2 text-sm text-slate-600"><i data-lucide="check-circle" class="w-4 h-4 text-emerald-500"></i>Integrated lighting options</li>
+        </ul><a href="#contact" class="mt-6 inline-flex items-center gap-2 text-emerald-600 font-medium text-sm hover:text-emerald-700 transition">Learn More <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Why Us Section -->
+   <section id="why" class="py-20 md:py-28 px-6 md:px-12 bg-white">
+    <div class="max-w-6xl mx-auto">
+     <div class="text-center mb-16">
+      <span class="text-blue-600 text-sm font-medium tracking-wide uppercase">Why Choose Us</span>
+      <h2 class="font-heading font-bold text-3xl md:text-4xl text-slate-900 mt-3">Built on Trust &amp; Expertise</h2>
+     </div>
+     <div class="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-2 gap-6">
+      <div class="p-6 rounded-xl border border-slate-100 hover:border-blue-100 hover:bg-blue-50/30 transition">
+       <h4 class="font-heading font-semibold text-slate-900 mb-3">Certified Quality</h4>
+       <ul class="text-slate-500 text-sm space-y-2">
+        <li>• ISO certified materials</li>
+        <li>• Industry-standard processes</li>
+        <li>• Quality assurance at every step</li>
+       </ul>
+      </div>
+      <div class="p-6 rounded-xl border border-slate-100 hover:border-blue-100 hover:bg-blue-50/30 transition">
+       <h4 class="font-heading font-semibold text-slate-900 mb-3">On-Time Delivery</h4>
+       <ul class="text-slate-500 text-sm space-y-2">
+        <li>• Strict project timelines</li>
+        <li>• Guaranteed delivery dates</li>
+        <li>• Zero delays on commitments</li>
+       </ul>
+      </div>
+      <div class="p-6 rounded-xl border border-slate-100 hover:border-blue-100 hover:bg-blue-50/30 transition">
+       <h4 class="font-heading font-semibold text-slate-900 mb-3">Eco-Friendly</h4>
+       <ul class="text-slate-500 text-sm space-y-2">
+        <li>• Sustainable materials</li>
+        <li>• Low environmental impact</li>
+        <li>• Responsible sourcing</li>
+       </ul>
+      </div>
+      <div class="p-6 rounded-xl border border-slate-100 hover:border-blue-100 hover:bg-blue-50/30 transition">
+       <h4 class="font-heading font-semibold text-slate-900 mb-3">Expert Support</h4>
+       <ul class="text-slate-500 text-sm space-y-2">
+        <li>• Dedicated consultants</li>
+        <li>• Design to installation support</li>
+        <li>• Post-project assistance</li>
+       </ul>
+      </div>
+     </div>
+    </div>
+   </section><!-- Testimonial -->
+   <section class="py-16 px-6 md:px-12 bg-slate-900">
+    <div class="max-w-3xl mx-auto text-center">
+     <svg class="w-10 h-10 mx-auto text-blue-400 opacity-50 mb-6" viewbox="0 0 24 24" fill="currentColor"><path d="M11 7H7a4 4 0 0 0-4 4v0a4 4 0 0 0 4 4h1a1 1 0 0 1 1 1v1a2 2 0 0 1-2 2H5m16-8h-4a4 4 0 0 0-4 4v0a4 4 0 0 0 4 4h1a1 1 0 0 1 1 1v1a2 2 0 0 1-2 2h-1" stroke="currentColor" stroke-width="2" fill="none" />
+     </svg>
+     <p class="text-xl md:text-2xl text-slate-200 font-light leading-relaxed italic">"CeilCraft transformed our entire office floor with their aluminum ceiling system. The installation was seamless and the result is stunning. Highly recommended."</p>
+     <div class="mt-6">
+      <p class="text-white font-medium">David Chen</p>
+      <p class="text-slate-400 text-sm">Director, Apex Architects</p>
+     </div>
+    </div>
+   </section><!-- Contact CTA -->
+   <section id="contact" class="py-20 md:py-28 px-6 md:px-12 bg-slate-50">
+    <div class="max-w-4xl mx-auto">
+     <div class="bg-white rounded-2xl shadow-xl p-8 md:p-12 border border-slate-100">
+      <div class="grid md:grid-cols-2 gap-10">
+       <div>
+        <h2 class="font-heading font-bold text-2xl md:text-3xl text-slate-900">Start Your Project</h2>
+        <p class="text-slate-500 mt-3">Get a free consultation and quote tailored to your space. Our team responds within 24 hours.</p>
+        <div class="mt-6 space-y-4">
+         <div class="flex items-center gap-3 text-slate-600 text-sm"><i data-lucide="phone" class="w-4 h-4 text-blue-500"></i><a href="https://wa.link/q17b7n" target="_blank" rel="noopener noreferrer" class="hover:text-blue-600 transition">+60 16 550 6664 (WhatsApp)</a>
+         </div>
+         <div class="flex items-center gap-3 text-slate-600 text-sm"><i data-lucide="mail" class="w-4 h-4 text-blue-500"></i><a href="mailto:admin@hmadigital.com" class="hover:text-blue-600 transition">admin@hmadigital.com</a>
+         </div>
+         <div class="flex items-center gap-3 text-slate-600 text-sm"><i data-lucide="map-pin" class="w-4 h-4 text-blue-500"></i><a href="https://share.google.com/NlJfx2DqFEK8X93E9" target="_blank" rel="noopener noreferrer" class="hover:text-blue-600 transition">13-06, Aurora Sovo, Jalan Persiaran Jalil 1, Bukit Jalil, 57000 KL</a>
+         </div>
+        </div>
+       </div>
+       <form id="contact-form" class="space-y-4">
+        <div>
+         <label for="name" class="text-sm font-medium text-slate-700 block mb-1">Name</label> <input type="text" id="name" placeholder="Your name" class="w-full px-4 py-3 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+        </div>
+        <div>
+         <label for="email" class="text-sm font-medium text-slate-700 block mb-1">Email</label> <input type="email" id="email" placeholder="your@email.com" class="w-full px-4 py-3 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+        </div>
+        <div>
+         <label for="project" class="text-sm font-medium text-slate-700 block mb-1">Project Type</label> <select id="project" class="w-full px-4 py-3 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent text-slate-600"> <option>Plaster Ceiling</option> <option>Aluminum Ceiling</option> <option>Acoustic Ceiling</option> <option>Multiple / Not Sure</option> </select>
+        </div><button type="submit" class="w-full py-3.5 bg-blue-500 hover:bg-blue-600 text-white font-medium rounded-lg transition shadow-lg shadow-blue-500/20">Send Enquiry</button>
+       </form>
+      </div>
+     </div>
+    </div>
+   </section><!-- Footer -->
+   <footer class="py-10 px-6 bg-slate-900 border-t border-slate-800">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+     <div class="flex items-center gap-2">
+      <svg width="24" height="24" viewbox="0 0 36 36"><rect x="4" y="8" width="28" height="3" rx="1.5" fill="#60a5fa" /><rect x="8" y="14" width="20" height="2" rx="1" fill="#60a5fa" opacity="0.7" />
+      </svg><span class="font-heading font-semibold text-white text-sm">Ceiling Pakar Malaysia</span>
+     </div>
+     <p class="text-slate-500 text-xs">© 2024 Ceiling Pakar Malaysia. All rights reserved.</p>
+    </div>
+   </footer><!-- Floating WhatsApp Button --> <a href="https://wa.link/q17b7n" target="_blank" rel="noopener noreferrer" class="fixed bottom-6 right-6 z-50 w-14 h-14 bg-emerald-500 hover:bg-emerald-600 rounded-full shadow-lg shadow-emerald-500/40 flex items-center justify-center transition transform hover:scale-110 active:scale-95"> <i data-lucide="message-circle" class="w-6 h-6 text-white"></i> </a>
+  </div>
+  <script>
+  // Form handling
+  document.getElementById('contact-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const btn = this.querySelector('button[type="submit"]');
+    btn.textContent = 'Sent! ✓';
+    btn.classList.replace('bg-blue-500', 'bg-emerald-500');
+    btn.classList.replace('hover:bg-blue-600', 'hover:bg-emerald-600');
+    setTimeout(() => {
+      btn.textContent = 'Send Enquiry';
+      btn.classList.replace('bg-emerald-500', 'bg-blue-500');
+      btn.classList.replace('hover:bg-emerald-600', 'hover:bg-blue-600');
+      this.reset();
+    }, 3000);
+  });
+
+  // Element SDK
+  const defaultConfig = {
+    hero_title: 'Elevate Every Space Above',
+    hero_subtitle: 'Precision-engineered ceiling systems for commercial and residential projects. Plaster, Aluminum & Acoustic solutions crafted to perfection.',
+    products_heading: 'Premium Ceiling Systems',
+    cta_button_text: 'Explore Products',
+    background_color: '#0f172a',
+    surface_color: '#f8fafc',
+    text_color: '#1e293b',
+    primary_action_color: '#3b82f6',
+    secondary_action_color: '#64748b',
+    font_family: 'Outfit',
+    font_size: 16
+  };
+
+  function applyConfig(config) {
+    const c = { ...defaultConfig, ...config };
+    document.getElementById('hero-title').textContent = c.hero_title;
+    document.getElementById('hero-subtitle').textContent = c.hero_subtitle;
+    document.getElementById('products-heading').textContent = c.products_heading;
+    document.getElementById('cta-btn').textContent = c.cta_button_text;
+
+    // Colors
+    document.documentElement.style.setProperty('--bg', c.background_color);
+    document.querySelectorAll('.hero-bg').forEach(el => el.style.background = `linear-gradient(135deg, ${c.background_color} 0%, ${c.background_color}ee 100%)`);
+    document.querySelectorAll('.bg-blue-500').forEach(el => { el.style.backgroundColor = c.primary_action_color; });
+
+    // Font
+    const headings = document.querySelectorAll('.font-heading');
+    headings.forEach(el => el.style.fontFamily = `${c.font_family}, sans-serif`);
+
+    // Font size
+    const base = c.font_size;
+    document.getElementById('hero-subtitle').style.fontSize = `${base * 1.25}px`;
+  }
+
+  window.elementSdk.init({
+    defaultConfig,
+    onConfigChange: async (config) => applyConfig(config),
+    mapToCapabilities: (config) => ({
+      recolorables: [
+        { get: () => config.background_color || defaultConfig.background_color, set: (v) => { config.background_color = v; window.elementSdk.setConfig({ background_color: v }); } },
+        { get: () => config.surface_color || defaultConfig.surface_color, set: (v) => { config.surface_color = v; window.elementSdk.setConfig({ surface_color: v }); } },
+        { get: () => config.text_color || defaultConfig.text_color, set: (v) => { config.text_color = v; window.elementSdk.setConfig({ text_color: v }); } },
+        { get: () => config.primary_action_color || defaultConfig.primary_action_color, set: (v) => { config.primary_action_color = v; window.elementSdk.setConfig({ primary_action_color: v }); } },
+        { get: () => config.secondary_action_color || defaultConfig.secondary_action_color, set: (v) => { config.secondary_action_color = v; window.elementSdk.setConfig({ secondary_action_color: v }); } }
+      ],
+      borderables: [],
+      fontEditable: { get: () => config.font_family || defaultConfig.font_family, set: (v) => { config.font_family = v; window.elementSdk.setConfig({ font_family: v }); } },
+      fontSizeable: { get: () => config.font_size || defaultConfig.font_size, set: (v) => { config.font_size = v; window.elementSdk.setConfig({ font_size: v }); } }
+    }),
+    mapToEditPanelValues: (config) => new Map([
+      ['hero_title', config.hero_title || defaultConfig.hero_title],
+      ['hero_subtitle', config.hero_subtitle || defaultConfig.hero_subtitle],
+      ['products_heading', config.products_heading || defaultConfig.products_heading],
+      ['cta_button_text', config.cta_button_text || defaultConfig.cta_button_text]
+    ])
+  });
+
+  lucide.createIcons();
+</script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9f6d81e1c171177c',t:'MTc3Nzk2MDY0My4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
